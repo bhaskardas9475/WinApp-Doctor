@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WinDoctor (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WinDoctor (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

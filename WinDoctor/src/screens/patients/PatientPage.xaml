@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="WinDoctor.src.screens.patients.PatientPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:WinDoctor.src.models"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="32" Spacing="24">
+            <TextBlock Text="Add Patients"
+                       FontSize="32"
+                       FontWeight="SemiBold" />
+
+            <Border Padding="24"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="16">
+                <StackPanel Spacing="20">
+                    <TextBlock Text="Create Patient"
+                               FontSize="22"
+                               FontWeight="SemiBold" />
+
+                    <Grid ColumnSpacing="16" RowSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBox Grid.Row="0"
+                                 Grid.Column="0"
+                                 Header="Name"
+                                 Text="{x:Bind ViewModel.PatientName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBox Grid.Row="0"
+                                 Grid.Column="1"
+                                 Header="Mobile"
+                                 Text="{x:Bind ViewModel.Mobile, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <StackPanel Grid.Row="0"
+                                    Grid.Column="2"
+                                    Spacing="8">
+                            <TextBlock Text="Gender" />
+                            <StackPanel Orientation="Horizontal" Spacing="0">
+                                <RadioButton Content="Male"
+                                             GroupName="GenderGroup"
+                                             IsChecked="{x:Bind ViewModel.IsMale, Mode=TwoWay}" />
+                                <RadioButton Content="Female"
+                                             GroupName="GenderGroup"
+                                             IsChecked="{x:Bind ViewModel.IsFemale, Mode=TwoWay}" />
+                                <RadioButton Content="Other"
+                                             GroupName="GenderGroup"
+                                             IsChecked="{x:Bind ViewModel.IsOther, Mode=TwoWay}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <DatePicker Grid.Row="0"
+                                    Grid.Column="3"
+                                    Header="DOB"
+                                    Date="{x:Bind ViewModel.DateOfBirth, Mode=TwoWay}" />
+
+                        <NumberBox Grid.Row="1"
+                                   Grid.Column="0"
+                                   Header="Weight in KG"
+                                   SmallChange="1"
+                                   SpinButtonPlacementMode="Inline"
+                                   Value="{x:Bind ViewModel.WeightKg, Mode=TwoWay}" />
+
+                        <TextBox Grid.Row="1"
+                                 Grid.Column="1"
+                                 Header="Known Allergies"
+                                 Text="{x:Bind ViewModel.KnownAllergies, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBox Grid.Row="1"
+                                 Grid.Column="2"
+                                 Header="Comments"
+                                 AcceptsReturn="True"
+                                 Text="{x:Bind ViewModel.Comments, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        
+                        <StackPanel Orientation="Horizontal" Spacing="12" Grid.Row="1" Grid.Column="3">
+                            <Button Margin="0,26,0,0" Content="{x:Bind ViewModel.PrimaryButtonText, Mode=OneWay}" Click="SavePatient_Click" />
+                            <Button Margin="0,26,0,0" Content="Clear" Click="ClearPatient_Click" />
+                        </StackPanel>
+                    </Grid>
+
+                    
+                </StackPanel>
+            </Border>
+
+            <Border Padding="24"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    CornerRadius="16">
+                <StackPanel Spacing="20">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0"
+                                   Text="Patients List"
+                                   VerticalAlignment="Center"
+                                   FontSize="22"
+                                   FontWeight="SemiBold" />
+
+                        <TextBox Grid.Column="1"
+                                 Width="280"
+                                 PlaceholderText="Search by name"
+                                 Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="12" Padding="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="56" />
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="1.5*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="1.5*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="1" Text="Name" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="2" Text="Mobile" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="3" Text="Gender" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="4" Text="DOB" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="5" Text="Weight" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="6" Text="Actions" FontWeight="SemiBold" />
+                    </Grid>
+
+                    <Rectangle Height="1"
+                               Fill="{ThemeResource CardStrokeColorDefaultBrush}"
+                               Margin="0,0,0,4" />
+
+                    <ListView ItemsSource="{x:Bind ViewModel.Patients, Mode=OneWay}"
+                              SelectionMode="None">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Patient">
+                                <Border Padding="0,12"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="0,0,0,1">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="56" />
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="{x:Bind SerialNumber}" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind Name}" TextWrapping="WrapWholeWords" />
+                                        <TextBlock Grid.Column="2" Text="{x:Bind Mobile}" />
+                                        <TextBlock Grid.Column="3" Text="{x:Bind Gender}" />
+                                        <TextBlock Grid.Column="4" Text="{x:Bind DobDisplay}" />
+                                        <TextBlock Grid.Column="5" Text="{x:Bind WeightKg}" />
+
+                                        <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="8">
+                                            <Button Content="Edit"
+                                                    Background="#0F6CBD"
+                                                    Foreground="White"
+                                                    Click="EditPatient_Click" />
+                                            <Button Content="Delete"
+                                                    Background="#C42B1C"
+                                                    Foreground="White"
+                                                    Click="DeletePatient_Click" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

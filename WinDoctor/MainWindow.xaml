@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="WinDoctor.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="WinDoctor">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <NavigationView x:Name="AppNavigationView"
+                    PaneDisplayMode="LeftCompact"
+                    IsBackButtonVisible="Collapsed"
+                    IsSettingsVisible="False"
+                    SelectionChanged="AppNavigationView_SelectionChanged">
+        <NavigationView.MenuItems>
+            <NavigationViewItem Content="Dashboard"
+                                Tag="dashboard"
+                                Icon="Home" />
+            <NavigationViewItem Content="Add Patients"
+                                Tag="patients"
+                                Icon="Contact" />
+            <NavigationViewItem Content="Add Prescription"
+                                Tag="prescriptions"
+                                Icon="Paste" />
+            <NavigationViewItem Content="Add Tests"
+                                Tag="tests"
+                                Icon="Bullets" />
+            <NavigationViewItem Content="Add Medicines"
+                                Tag="medicines"
+                                Icon="AllApps" />
+        </NavigationView.MenuItems>
+
+        <Frame x:Name="RootFrame" />
+    </NavigationView>
+</Window>
