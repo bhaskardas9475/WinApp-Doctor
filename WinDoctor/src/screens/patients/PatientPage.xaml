@@ -16,6 +16,8 @@
 
             <Border Padding="24"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderThickness="1"
+                    BorderBrush="Gray"
                     CornerRadius="16">
                 <StackPanel Spacing="20">
                     <TextBlock Text="Create Patient"
@@ -97,6 +99,8 @@
 
             <Border Padding="24"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderThickness="1"
+                    BorderBrush="Gray"
                     CornerRadius="16">
                 <StackPanel Spacing="20">
                     <Grid ColumnSpacing="12">

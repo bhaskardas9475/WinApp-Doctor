@@ -31,6 +31,22 @@ namespace WinDoctor.src.common.database
                     WeightKg REAL NOT NULL,
                     KnownAllergies TEXT,
                     Comments TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS Medicines (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    DrugName TEXT NOT NULL,
+                    Strength TEXT NOT NULL,
+                    Timing TEXT NOT NULL,
+                    Form TEXT NOT NULL,
+                    DosageInstruction TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS Tests (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    TestName TEXT NOT NULL,
+                    Instruction TEXT,
+                    Urgency TEXT NOT NULL
                 );");
         }
 

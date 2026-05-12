@@ -5,27 +5,168 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:WinDoctor.src.models"
     mc:Ignorable="d">
 
     <ScrollViewer>
-        <StackPanel Padding="40" Spacing="20">
+        <StackPanel Padding="32" Spacing="24">
             <TextBlock Text="Add Medicines"
                        FontSize="32"
                        FontWeight="SemiBold" />
-            <TextBlock Text="Maintain the medicine catalog and dosage suggestions from this page."
-                       TextWrapping="Wrap"
-                       Opacity="0.75" />
 
             <Border Padding="24"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderThickness="1"
+                    BorderBrush="Gray"
                     CornerRadius="16">
-                <StackPanel Spacing="12">
-                    <TextBlock Text="Medicine Library"
-                               FontSize="20"
+                <StackPanel Spacing="20">
+                    <TextBlock Text="Create Medicine"
+                               FontSize="22"
                                FontWeight="SemiBold" />
-                    <TextBlock Text="Use this placeholder area for medicine entry, search, and dosage templates."
-                               TextWrapping="WrapWholeWords"
-                               Opacity="0.75" />
+
+                    <Grid ColumnSpacing="16" RowSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBox Grid.Row="0"
+                                 Grid.Column="0"
+                                 Header="Drug Name"
+                                 Text="{x:Bind ViewModel.DrugName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBox Grid.Row="0"
+                                 Grid.Column="1"
+                                 Header="Strength"
+                                 Text="{x:Bind ViewModel.Strength, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <ComboBox Grid.Row="0"
+                                  Grid.Column="2"
+                                  Header="Timing"
+                                  ItemsSource="{x:Bind ViewModel.TimingOptions, Mode=OneWay}"
+                                  SelectedItem="{x:Bind ViewModel.SelectedTiming, Mode=TwoWay}" />
+
+                        <ComboBox Grid.Row="1"
+                                  Grid.Column="0"
+                                  Header="Form"
+                                  ItemsSource="{x:Bind ViewModel.FormOptions, Mode=OneWay}"
+                                  SelectedItem="{x:Bind ViewModel.SelectedForm, Mode=TwoWay}" />
+
+                        <TextBox Grid.Row="1"
+                                 Grid.Column="1"
+                                 Grid.ColumnSpan="2"
+                                 Header="Dosage Instruction"
+                                 AcceptsReturn="True"
+                                 Text="{x:Bind ViewModel.DosageInstruction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <StackPanel Grid.Row="2"
+                                    Grid.Column="2"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Right"
+                                    Spacing="12">
+                            <Button Content="{x:Bind ViewModel.PrimaryButtonText, Mode=OneWay}"
+                                    Click="SaveMedicine_Click" />
+                            <Button Content="Clear"
+                                    Click="ClearMedicine_Click" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Padding="24"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderThickness="1"
+                    BorderBrush="Gray"
+                    CornerRadius="16">
+                <StackPanel Spacing="20">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0"
+                                   Text="Medicines List"
+                                   VerticalAlignment="Center"
+                                   FontSize="22"
+                                   FontWeight="SemiBold" />
+
+                        <TextBox Grid.Column="1"
+                                 Width="280"
+                                 PlaceholderText="Search by drug name"
+                                 Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="12" Padding="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="56" />
+                            <ColumnDefinition Width="1.8*" />
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="1.4*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="1" Text="Drug Name" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="2" Text="Strength" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="3" Text="Timing" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="4" Text="Form" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="5" Text="Dosage Instruction" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="6" Text="Actions" FontWeight="SemiBold" />
+                    </Grid>
+
+                    <Rectangle Height="1"
+                               Fill="{ThemeResource CardStrokeColorDefaultBrush}"
+                               Margin="0,0,0,4" />
+
+                    <ListView ItemsSource="{x:Bind ViewModel.Medicines, Mode=OneWay}"
+                              SelectionMode="None">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Medicine">
+                                <Border Padding="0,12"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="0,0,0,1">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="56" />
+                                            <ColumnDefinition Width="1.8*" />
+                                            <ColumnDefinition Width="1.2*" />
+                                            <ColumnDefinition Width="1.2*" />
+                                            <ColumnDefinition Width="1.2*" />
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="1.4*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="{x:Bind SerialNumber}" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind DrugName}" TextWrapping="WrapWholeWords" />
+                                        <TextBlock Grid.Column="2" Text="{x:Bind Strength}" />
+                                        <TextBlock Grid.Column="3" Text="{x:Bind Timing}" TextWrapping="WrapWholeWords" />
+                                        <TextBlock Grid.Column="4" Text="{x:Bind Form}" TextWrapping="WrapWholeWords" />
+                                        <TextBlock Grid.Column="5" Text="{x:Bind DosageInstruction}" TextWrapping="WrapWholeWords" />
+
+                                        <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="8">
+                                            <Button Content="Edit"
+                                                    Background="#0F6CBD"
+                                                    Foreground="White"
+                                                    Click="EditMedicine_Click" />
+                                            <Button Content="Delete"
+                                                    Background="#C42B1C"
+                                                    Foreground="White"
+                                                    Click="DeleteMedicine_Click" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
                 </StackPanel>
             </Border>
         </StackPanel>
