@@ -63,6 +63,30 @@ namespace WinDoctor.src.screens.patients
                 new SqliteParameter("@Id", id));
         }
 
+        public bool ExistsByNameAndMobile(string name, string mobile, long? excludeId = null)
+        {
+            var sql =
+                @"SELECT COUNT(1)
+                  FROM Patients
+                  WHERE LOWER(TRIM(Name)) = LOWER(TRIM(@Name))
+                    AND TRIM(Mobile) = TRIM(@Mobile)";
+
+            var parameters = new List<SqliteParameter>
+            {
+                new("@Name", name),
+                new("@Mobile", mobile)
+            };
+
+            if (excludeId.HasValue)
+            {
+                sql += " AND Id <> @ExcludeId";
+                parameters.Add(new SqliteParameter("@ExcludeId", excludeId.Value));
+            }
+
+            var count = Convert.ToInt32(DatabaseHelper.ExecuteScalar(sql, [.. parameters]) ?? 0);
+            return count > 0;
+        }
+
         private static SqliteParameter[] CreateParameters(Patient patient, bool includeId = false)
         {
             var parameters = new List<SqliteParameter>

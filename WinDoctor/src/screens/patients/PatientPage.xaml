@@ -129,7 +129,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="1.5*" />
+                            <ColumnDefinition Width="2*" />
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" />
@@ -160,7 +160,7 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="1.5*" />
+                                            <ColumnDefinition Width="2*" />
                                         </Grid.ColumnDefinitions>
 
                                         <TextBlock Grid.Column="0" Text="{x:Bind SerialNumber}" />
@@ -175,6 +175,10 @@
                                                     Background="#0F6CBD"
                                                     Foreground="White"
                                                     Click="EditPatient_Click" />
+                                            <Button Content="Prescriptions"
+                                                    Background="#4A5568"
+                                                    Foreground="White"
+                                                    Click="OpenPrescriptions_Click" />
                                             <Button Content="Delete"
                                                     Background="#C42B1C"
                                                     Foreground="White"

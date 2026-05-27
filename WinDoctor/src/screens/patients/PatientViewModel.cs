@@ -99,6 +99,11 @@ namespace WinDoctor.src.screens.patients
                 return "Weight in KG should be greater than 0.";
             }
 
+            if (_patientRepository.ExistsByNameAndMobile(PatientName, Mobile, _editingPatientId))
+            {
+                return "User already exists.";
+            }
+
             return null;
         }
 

@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Threading.Tasks;
 using WinDoctor.src.models;
+using WinDoctor.src.screens.prescriptions;
 using Windows.Foundation;
 
 namespace WinDoctor.src.screens.patients
@@ -61,6 +62,14 @@ namespace WinDoctor.src.screens.patients
             if (result == ContentDialogResult.Primary)
             {
                 ViewModel.DeletePatient(patient.Id);
+            }
+        }
+
+        private void OpenPrescriptions_Click(object sender, RoutedEventArgs e)
+        {
+            if (((FrameworkElement)sender).DataContext is Patient patient)
+            {
+                Frame.Navigate(typeof(PrescriptionPage), patient.Id);
             }
         }
 

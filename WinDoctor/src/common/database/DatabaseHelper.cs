@@ -1,6 +1,7 @@
 using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Windows.Storage;
 
 namespace WinDoctor.src.common.database
@@ -47,7 +48,39 @@ namespace WinDoctor.src.common.database
                     TestName TEXT NOT NULL,
                     Instruction TEXT,
                     Urgency TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS Prescriptions (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    PatientId INTEGER,
+                    PatientName TEXT NOT NULL,
+                    BloodPressure TEXT,
+                    Pulse TEXT,
+                    Temperature TEXT,
+                    ChiefComplaints TEXT,
+                    Diagnosis TEXT,
+                    CreatedAt TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS PrescriptionMedicines (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    PrescriptionId INTEGER NOT NULL,
+                    MedicineId INTEGER,
+                    MedicineName TEXT NOT NULL,
+                    Comments TEXT
+                );
+
+                CREATE TABLE IF NOT EXISTS PrescriptionTests (
+                    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    PrescriptionId INTEGER NOT NULL,
+                    TestId INTEGER,
+                    TestName TEXT NOT NULL,
+                    Comments TEXT
                 );");
+
+            EnsureColumnExists("Prescriptions", "PatientId", "INTEGER");
+            EnsureColumnExists("PrescriptionMedicines", "MedicineId", "INTEGER");
+            EnsureColumnExists("PrescriptionTests", "TestId", "INTEGER");
         }
 
         public static int Execute(string sql, params SqliteParameter[] parameters)
@@ -96,6 +129,20 @@ namespace WinDoctor.src.common.database
             }
 
             return command;
+        }
+
+        private static void EnsureColumnExists(string tableName, string columnName, string columnType)
+        {
+            var columns = Query(
+                $"PRAGMA table_info({tableName});",
+                reader => reader.GetString(1));
+
+            if (columns.Contains(columnName, StringComparer.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            Execute($"ALTER TABLE {tableName} ADD COLUMN {columnName} {columnType};");
         }
     }
 }

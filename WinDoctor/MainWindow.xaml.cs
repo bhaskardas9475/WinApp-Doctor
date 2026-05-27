@@ -7,6 +7,7 @@ using WinDoctor.src.screens.medicines;
 using WinDoctor.src.screens.patients;
 using WinDoctor.src.screens.prescriptions;
 using WinDoctor.src.screens.tests;
+using Microsoft.UI.Windowing;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -30,6 +31,8 @@ namespace WinDoctor
         public MainWindow()
         {
             InitializeComponent();
+            AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
+           
             RootFrame.Navigated += RootFrame_Navigated;
             NavigateTo("dashboard");
         }

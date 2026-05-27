@@ -17,6 +17,7 @@
     <None Remove="src\screens\medicines\MedicinesPage.xaml" />
     <None Remove="src\screens\patients\PatientPage.xaml" />
     <None Remove="src\screens\prescriptions\PrescriptionPage.xaml" />
+    <None Remove="src\screens\prescriptions\PrescriptionPrintPage.xaml" />
     <None Remove="src\screens\tests\TestsPage.xaml" />
   </ItemGroup>
 
@@ -26,8 +27,8 @@
     <Content Include="Assets\Square150x150Logo.scale-200.png" />
     <Content Include="Assets\Square44x44Logo.scale-200.png" />
     <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
-    <Content Include="Assets\StoreLogo.png" />
     <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <Content Include="doctor-health-healthcare-hospital-medical-stethoscope-svgrepo-com.ico" />
   </ItemGroup>
 
   <ItemGroup>
@@ -61,6 +62,9 @@
     <Page Update="src\screens\prescriptions\PrescriptionPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Update="src\screens\prescriptions\PrescriptionPrintPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Update="src\screens\tests\TestsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -81,5 +85,6 @@
     <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
     <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
+    <ApplicationIcon>doctor-health-healthcare-hospital-medical-stethoscope-svgrepo-com.ico</ApplicationIcon>
   </PropertyGroup>
 </Project>
